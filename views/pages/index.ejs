@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body>
+
+    <%- include('../partials/header'); %>
+
+    <div style="background-color:#e9ecef; padding:40px 60px; min-height:60vh;">
+
+        <h1><%= palabra %></h1>
+
+        <ul>
+            <% mascotas.forEach(function(mascota) { %>
+                <li>
+                    <%= mascota.tagline %> - Nació en <%= mascota.born %>
+                </li>
+            <% }); %>
+        </ul>
+
+        <hr>
+
+        <h2>Servicios</h2>
+
+        <% if (servicios && servicios.length > 0) { %>
+            <ul>
+                <% servicios.forEach(function(servicio) { %>
+                    <li>
+                        <strong><%= servicio.nombre %></strong>
+                        - $<%= servicio.precio %>
+                        - <%= servicio.categoria %>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>No hay servicios registrados.</p>
+        <% } %>
+
+    </div>
+
+    <%- include('../partials/footer'); %>
+    <!-- Formulario de contacto en la página principal -->
+<section style="margin-top: 40px; border-top: 1px solid #7e3939; padding-top: 20px;">
+    <h3>Contáctanos</h3>
+    <form action="/api/v1/enviar-email" method="POST">
+        <div style="margin-bottom: 10px;">
+            <label>Tu correo:</label><br>
+            <input type="email" name="email" required style="padding: 8px; width: 300px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Mensaje:</label><br>
+            <textarea name="mensaje" required style="padding: 8px; width: 300px; height: 100px;"></textarea>
+        </div>
+        <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; cursor: pointer;">
+            Enviar Mensaje
+        </button>
+    </form>
+</section>
+
+</body>
+</html>
